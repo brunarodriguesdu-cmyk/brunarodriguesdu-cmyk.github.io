@@ -1,0 +1,141 @@
+/* Página de obrigado — pós-checkout Kiwify
+   Sem dependências. Usa as variáveis de styles.css. */
+
+.obrigado-page{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:48px 20px;
+  background:
+    radial-gradient(900px 420px at 15% -10%, var(--lilac-wash), transparent 60%),
+    radial-gradient(700px 380px at 95% 110%, var(--peach-soft), transparent 55%),
+    var(--cream);
+}
+
+.ob-wrap{
+  width:100%;
+  max-width:620px;
+  background:var(--cream-2);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:44px 38px 36px;
+  text-align:center;
+}
+
+.ob-selo{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:56px;height:56px;
+  border-radius:50%;
+  background:var(--lilac-wash);
+  color:var(--lilac-2);
+  font-size:26px;
+  margin-bottom:18px;
+}
+
+.ob-eyebrow{
+  margin:0 0 10px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--lilac-2);
+}
+
+.ob-wrap h1{
+  margin:0 0 14px;
+  font-size:clamp(28px,5vw,38px);
+  line-height:1.15;
+  color:var(--plum);
+  letter-spacing:-.02em;
+}
+
+.ob-wrap h1 span{color:var(--lilac-2)}
+
+.ob-lead{
+  margin:0 auto 26px;
+  max-width:48ch;
+  color:var(--muted);
+  font-size:16.5px;
+}
+
+.ob-passos{
+  text-align:left;
+  margin:0 auto 28px;
+  padding:0;
+  list-style:none;
+  counter-reset:passo;
+  max-width:52ch;
+}
+
+.ob-passos li{
+  counter-increment:passo;
+  position:relative;
+  padding:11px 0 11px 42px;
+  border-top:1px solid var(--line);
+  font-size:15.5px;
+  color:var(--ink);
+}
+
+.ob-passos li:first-child{border-top:0}
+
+.ob-passos li::before{
+  content:counter(passo);
+  position:absolute;
+  left:0;top:9px;
+  width:28px;height:28px;
+  border-radius:50%;
+  background:var(--plum);
+  color:#fff;
+  font-size:13px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.ob-btn{
+  display:inline-block;
+  width:100%;
+  padding:17px 24px;
+  border-radius:999px;
+  background:linear-gradient(135deg,var(--lilac-2),var(--lilac));
+  color:#fff;
+  font-weight:700;
+  font-size:16.5px;
+  text-decoration:none;
+  box-shadow:0 14px 30px -16px rgba(141,102,228,.85);
+  transition:transform .16s ease, box-shadow .16s ease;
+}
+
+.ob-btn:hover{transform:translateY(-1px);box-shadow:0 18px 34px -16px rgba(141,102,228,.95)}
+.ob-btn:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+
+.ob-nota{
+  margin:22px 0 0;
+  font-size:13.5px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.ob-mini{
+  margin:18px 0 0;
+  font-size:12.5px;
+  color:var(--muted);
+}
+
+.ob-mini a{color:var(--plum-soft)}
+
+@media (max-width:520px){
+  .ob-wrap{padding:34px 22px 28px}
+  .ob-btn{font-size:15.5px;padding:16px 18px}
+}
+
+@media (max-width:380px){
+  .ob-wrap h1{font-size:25px}
+  .ob-btn{font-size:14.5px;padding:15px 16px}
+  .ob-lead{font-size:15.5px}
+}

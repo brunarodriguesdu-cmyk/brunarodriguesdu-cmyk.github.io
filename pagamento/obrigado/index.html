@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#3B1B3F">
+  <title>Compra confirmada — Nelis</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="obrigado.css">
+</head>
+<body class="obrigado-page">
+  <main class="ob-wrap">
+    <span class="ob-selo" aria-hidden="true">✦</span>
+
+    <p class="ob-eyebrow">Pagamento confirmado</p>
+    <h1>Pronto. Agora falta só<br><span>a gente conversar.</span></h1>
+
+    <p class="ob-lead" id="ob-lead">
+      Seu plano foi confirmado e seu lugar está garantido. O próximo passo é rápido:
+      me chama no WhatsApp para eu liberar seu acesso e combinar a entrega.
+    </p>
+
+    <ol class="ob-passos">
+      <li><strong>Fale comigo no WhatsApp</strong> — é por lá que eu libero o acesso e alinho o seu conteúdo.</li>
+      <li><strong>Tenha o @ do Instagram</strong> à mão. Se já tiver, me manda junto.</li>
+      <li><strong>Aguarde meu retorno</strong> em até 1 dia útil com os primeiros passos.</li>
+    </ol>
+
+    <a class="ob-btn" id="ob-whats" href="https://wa.me/5521992566553" rel="noopener">
+      Falar com a Bruna no WhatsApp
+    </a>
+
+    <p class="ob-nota">
+      Pagou por boleto ou Pix e o pagamento ainda não caiu? A confirmação chega por e-mail
+      assim que a Kiwify identificar o valor. Pode falar comigo também — a gente acompanha.
+    </p>
+
+    <p class="ob-mini">
+      Guarde este endereço: <a href="../../" style="white-space:nowrap">brunarodriguesdu-cmyk.github.io</a>
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      var NUMERO = "5521992566553";
+      var PLANOS = {
+        assinatura: "Assinatura mensal (R$ 97)",
+        essencial: "Nelis Essencial (R$ 197)",
+        assistida: "Nelis Assistida (R$ 397)",
+        presenca: "Nelis Presença (R$ 597)"
+      };
+
+      var params = new URLSearchParams(location.search);
+      var chave = (params.get("plano") || params.get("produto") || "").toLowerCase();
+      var nome = PLANOS[chave] || "";
+
+      var texto = nome
+        ? "Olá, Bruna! Acabei de comprar o plano " + nome + " da Nelis. Meu @ do Instagram é: "
+        : "Olá, Bruna! Acabei de comprar a Nelis. Meu @ do Instagram é: ";
+
+      var lead = document.getElementById("ob-lead");
+      if (nome && lead) {
+        lead.innerHTML = "Você garantiu o <strong>" + nome + "</strong>. " +
+          "O próximo passo é rápido: me chama no WhatsApp para eu liberar seu acesso.";
+      }
+
+      document.getElementById("ob-whats").href =
+        "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(texto);
+    })();
+  </script>
+</body>
+</html>
